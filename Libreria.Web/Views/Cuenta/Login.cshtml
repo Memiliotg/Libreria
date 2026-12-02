@@ -1,0 +1,23 @@
+@model Login
+@{
+    ViewData["Title"] = "Ingresar";
+}
+<div class="login">
+    <form asp-action="Login" method="post" class="card login-card">
+        <h1>Librería</h1>
+        <p class="muted">Ingrese sus credenciales</p>
+        <div asp-validation-summary="ModelOnly" class="error"></div>
+        <input type="hidden" asp-for="UrlRetorno">
+        <div class="campo">
+            <label asp-for="Usuario"></label>
+            <input asp-for="Usuario" autocomplete="username" autofocus>
+            <span asp-validation-for="Usuario" class="error"></span>
+        </div>
+        <div class="campo">
+            <label asp-for="Clave"></label>
+            <input asp-for="Clave" autocomplete="current-password">
+            <span asp-validation-for="Clave" class="error"></span>
+        </div>
+        <button class="primary" type="submit">Entrar</button>
+    </form>
+</div>

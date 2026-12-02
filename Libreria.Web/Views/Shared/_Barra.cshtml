@@ -1,0 +1,8 @@
+@model string
+<div class="toolbar">
+    <h2>@Model</h2>
+    <form method="get" asp-action="Index" class="buscador">
+        <input type="search" name="buscar" value="@ViewBag.Buscar" placeholder="Buscar…">
+    </form>
+    <a class="boton primary" asp-action="Crear" data-modal>+ Nuevo</a>
+</div>

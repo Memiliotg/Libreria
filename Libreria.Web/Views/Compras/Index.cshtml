@@ -1,0 +1,33 @@
+@model List<Compra>
+@{
+    ViewData["Title"] = "Compras";
+}
+<partial name="_Barra" model="@("Compras")" />
+<div class="card table-wrap">
+    <table>
+        <thead>
+            <tr><th>Fecha</th><th>Cliente</th><th>Libro</th><th>Cant.</th><th>Precio unit.</th><th>Total</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var c in Model)
+            {
+                <tr>
+                    <td>@Formato.Fecha(c.Fecha)</td>
+                    <td>@c.NombreCliente</td>
+                    <td>@c.TituloLibro</td>
+                    <td>@c.Cantidad</td>
+                    <td>@Formato.Dinero(c.PrecioUnitario)</td>
+                    <td><strong>@Formato.Dinero(c.Total)</strong></td>
+                    <td class="acciones">
+                        <partial name="_Acciones" model="@((c.Id, "¿Eliminar esta compra? Los ejemplares vuelven al stock."))" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <partial name="_Vacio" model="Model.Count" />
+    @if (Model.Count > 0)
+    {
+        <p class="pie">Total vendido: <strong>@Formato.Dinero(Model.Sum(c => c.Total))</strong></p>
+    }
+</div>

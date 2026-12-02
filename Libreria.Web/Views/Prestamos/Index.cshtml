@@ -1,0 +1,38 @@
+@model List<Prestamo>
+@{
+    ViewData["Title"] = "Préstamos";
+}
+<partial name="_Barra" model="@("Préstamos")" />
+<div class="card table-wrap">
+    <table>
+        <thead>
+            <tr><th>Libro</th><th>Cliente</th><th>Prestado</th><th>Vence</th><th>Estado</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                var clase = p.Estado switch { "Devuelto" => "ok", "Vencido" => "danger", _ => "warn" };
+                <tr>
+                    <td>@p.TituloLibro</td>
+                    <td>@p.NombreCliente</td>
+                    <td>@Formato.Fecha(p.FechaPrestamo)</td>
+                    <td>@Formato.Fecha(p.FechaVencimiento)</td>
+                    <td>
+                        <span class="badge @clase">@p.Estado @(p.FechaDevolucion is null ? "" : Formato.Fecha(p.FechaDevolucion))</span>
+                    </td>
+                    <td class="acciones">
+                        @if (p.FechaDevolucion is null)
+                        {
+                            <button class="small" type="button"
+                                    data-confirmar="¿Marcar este préstamo como devuelto hoy?"
+                                    data-url="@Url.Action("Devolver", new { id = p.Id })"
+                                    data-boton="Devolver">Devolver</button>
+                        }
+                        <partial name="_Acciones" model="@((p.Id, "¿Eliminar este préstamo?"))" />
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <partial name="_Vacio" model="Model.Count" />
+</div>

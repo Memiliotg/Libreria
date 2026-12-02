@@ -1,0 +1,43 @@
+@model Prestamo
+@{
+    var nuevo = Model.Id == 0;
+    var titulo = nuevo ? "Nuevo préstamo" : "Editar préstamo";
+}
+<form asp-action="@(nuevo ? "Crear" : "Editar")" asp-route-id="@(nuevo ? null : Model.Id)" method="post" class="formulario">
+    <h2>@titulo</h2>
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+    <input type="hidden" asp-for="Id">
+    <div class="campo">
+        <label asp-for="LibroId"></label>
+        <select asp-for="LibroId" asp-items="(List<SelectListItem>)ViewBag.Libros">
+            <option value="">— Seleccione —</option>
+        </select>
+        <span asp-validation-for="LibroId" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="ClienteId"></label>
+        <select asp-for="ClienteId" asp-items="(List<SelectListItem>)ViewBag.Clientes">
+            <option value="">— Seleccione —</option>
+        </select>
+        <span asp-validation-for="ClienteId" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="FechaPrestamo"></label>
+        <input asp-for="FechaPrestamo" type="date" asp-format="{0:yyyy-MM-dd}">
+        <span asp-validation-for="FechaPrestamo" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="FechaVencimiento"></label>
+        <input asp-for="FechaVencimiento" type="date" asp-format="{0:yyyy-MM-dd}">
+        <span asp-validation-for="FechaVencimiento" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="FechaDevolucion"></label>
+        <input asp-for="FechaDevolucion" type="date" asp-format="{0:yyyy-MM-dd}">
+        <span asp-validation-for="FechaDevolucion" class="error"></span>
+    </div>
+    <div class="acciones-form">
+        <button type="button" data-cerrar>Cancelar</button>
+        <button class="primary" type="submit">Guardar</button>
+    </div>
+</form>

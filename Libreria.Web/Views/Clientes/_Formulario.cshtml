@@ -1,0 +1,34 @@
+@model Cliente
+@{
+    var nuevo = Model.Id == 0;
+    var titulo = nuevo ? "Nuevo cliente" : "Editar cliente";
+}
+<form asp-action="@(nuevo ? "Crear" : "Editar")" asp-route-id="@(nuevo ? null : Model.Id)" method="post" class="formulario">
+    <h2>@titulo</h2>
+    <div asp-validation-summary="ModelOnly" class="error"></div>
+    <input type="hidden" asp-for="Id">
+    <div class="campo">
+        <label asp-for="Nombre"></label>
+        <input asp-for="Nombre">
+        <span asp-validation-for="Nombre" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Documento"></label>
+        <input asp-for="Documento">
+        <span asp-validation-for="Documento" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email">
+        <span asp-validation-for="Email" class="error"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Telefono"></label>
+        <input asp-for="Telefono" type="tel">
+        <span asp-validation-for="Telefono" class="error"></span>
+    </div>
+    <div class="acciones-form">
+        <button type="button" data-cerrar>Cancelar</button>
+        <button class="primary" type="submit">Guardar</button>
+    </div>
+</form>

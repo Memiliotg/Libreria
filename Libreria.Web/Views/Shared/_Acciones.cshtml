@@ -1,0 +1,6 @@
+@model (int Id, string Confirmacion)
+<a class="boton small" asp-action="Editar" asp-route-id="@Model.Id" data-modal>Editar</a>
+<button class="small danger" type="button"
+        data-confirmar="@Model.Confirmacion"
+        data-url="@Url.Action("Eliminar", new { id = Model.Id })"
+        data-boton="Eliminar">Eliminar</button>

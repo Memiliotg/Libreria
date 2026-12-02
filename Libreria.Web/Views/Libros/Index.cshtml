@@ -1,0 +1,27 @@
+@model List<Libro>
+@{
+    ViewData["Title"] = "Libros";
+}
+<partial name="_Barra" model="@("Libros")" />
+<div class="card table-wrap">
+    <table>
+        <thead>
+            <tr><th>Título</th><th>Autor</th><th>ISBN</th><th>Año</th><th>Cantidad</th><th>Disponibles</th><th></th></tr>
+        </thead>
+        <tbody>
+            @foreach (var l in Model)
+            {
+                <tr>
+                    <td>@l.Titulo</td>
+                    <td>@l.Autor</td>
+                    <td>@l.Isbn</td>
+                    <td>@l.Anio</td>
+                    <td>@l.Cantidad</td>
+                    <td><span class="badge @(l.Disponibles > 0 ? "ok" : "danger")">@l.Disponibles</span></td>
+                    <td class="acciones"><partial name="_Acciones" model="@((l.Id, "¿Eliminar este libro?"))" /></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    <partial name="_Vacio" model="Model.Count" />
+</div>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Libreria.Api/Libreria.Api.csproj" />
+  <Project Path="Libreria.Web/Libreria.Web.csproj" />
+</Solution>
